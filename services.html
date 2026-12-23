@@ -1,16 +1,111 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Services | Sri Ramanjaneya Travels</title>
 
-    <!-- FAVICON -->
     <link rel="icon" href="srt.jpg" type="image/png">
-
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SERVICE CARD FIX: LOCAL TO THIS PAGE -->
+    <style>
+
+        .services-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 30px !important;
+            width: 100% !important;
+            align-items: stretch !important;
+        }
+
+        .services-grid .service-card {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .services-grid .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* All four service images */
+        .services-grid .service-card > img {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 200px !important;
+            max-height: 200px !important;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+
+        /* Complete vehicle visibility */
+        .services-grid .service-card > img.vehicle-image {
+            width: 100% !important;
+            height: 200px !important;
+            max-height: 200px !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            padding: 8px !important;
+            background: #f4f7f6 !important;
+        }
+
+        .services-grid .service-content {
+            padding: 20px !important;
+            text-align: center !important;
+            min-height: 110px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .services-grid .service-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: #333333;
+            transition: color 0.3s;
+        }
+
+        .services-grid .service-card:hover .service-content h3 {
+            color: #ff9800;
+        }
+
+        /* Tablet */
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 20px !important;
+            }
+
+            .services-grid .service-card > img,
+            .services-grid .service-card > img.vehicle-image {
+                height: 220px !important;
+                max-height: 220px !important;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -51,8 +146,9 @@
 
             <div class="services-grid">
 
-                <!-- EMPLOYEE TRANSPORTATION - UNCHANGED -->
+                <!-- EMPLOYEE TRANSPORTATION -->
                 <div class="service-card">
+
                     <img
                         src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
                         alt="Employee Transportation Services"
@@ -61,126 +157,107 @@
                     <div class="service-content">
                         <h3>Employee Transportation Services</h3>
                     </div>
+
                 </div>
 
 
-                <!-- ON-CALL TRANSPORTATION - INNOVA CRYSTA -->
-                <img
-                src="https://img.gaadicdn.com/images/carexteriorimages/930x620/Toyota/Innova-Crysta/9608/1755846139274/front-left-side-47.jpg"
-                alt="Toyota Innova Crysta"
-                loading="lazy"
-                >
+                <!-- INNOVA CRYSTA -->
+                <div class="service-card">
+
+                    <img
+                        class="vehicle-image"
+                        src="https://img.gaadicdn.com/images/carexteriorimages/930x620/Toyota/Innova-Crysta/9608/1755846139274/front-left-side-47.jpg"
+                        alt="Toyota Innova Crysta"
+                        loading="lazy">
 
                     <div class="service-content">
                         <h3>On-Call Transportation</h3>
                     </div>
+
                 </div>
 
 
-                <!-- RENT A CAB SERVICES - FORCE URBANIA -->
+                <!-- FORCE URBANIA -->
                 <div class="service-card">
+
                     <img
-                    src="https://www.jaipurcarrentalwithdriver.com/img/urbania.webp"
-                    alt="Force Urbania"
-                    loading="lazy">
+                        class="vehicle-image"
+                        src="https://www.jaipurcarrentalwithdriver.com/img/urbania.webp"
+                        alt="Force Urbania"
+                        loading="lazy">
 
                     <div class="service-content">
                         <h3>Rent a Cab Services (RAC)</h3>
                     </div>
+
                 </div>
 
 
-                <!-- EVENT SUPPORT SERVICES - MARUTI SUZUKI CIAZ -->
+                <!-- MARUTI CIAZ -->
                 <div class="service-card">
-                   <img
-                    src="https://static-cdn.team-bhp.com/prod/new-car-cms/Maruti-Suzuki/Ciaz/2024/04/01/bb740999-d1f7-4b70-8ab2-af7c46b9a6aac-Maruti-Suzuki_Ciaz_Nexa-Blue.png?dpr=3&format=auto&optimize=low&quality=50&w=688"
-                    alt="Maruti Suzuki Ciaz"
-                    loading="lazy"
-                    >
+
+                    <img
+                        class="vehicle-image"
+                        src="https://static-cdn.team-bhp.com/prod/new-car-cms/Maruti-Suzuki/Ciaz/2024/04/01/bb740999-d1f7-4b70-8ab2-af7c46b9a6aac-Maruti-Suzuki_Ciaz_Nexa-Blue.png?dpr=3&format=auto&optimize=low&quality=50&w=688"
+                        alt="Maruti Suzuki Ciaz"
+                        loading="lazy">
 
                     <div class="service-content">
                         <h3>Event Support Services</h3>
                     </div>
+
                 </div>
 
             </div>
 
         </div>
+
     </section>
 
 
-    <!-- CLIENT LOGOS SECTION -->
-    <section class="clients-section" style="background-color: var(--bg-white);">
+    <!-- CLIENT LOGOS -->
+    <section class="clients-section"
+        style="background-color: var(--bg-white);">
 
         <div class="container">
 
-            <h2 class="serif-heading">Trusted By Industry Leaders</h2>
+            <h2 class="serif-heading">
+                Trusted By Industry Leaders
+            </h2>
 
             <div class="logos-grid">
 
-                <div class="logo-box">
-                    <img src="Axa.png" alt="AXA">
-                </div>
-
-                <div class="logo-box">
-                    <img src="cadence.jpg" alt="Cadence">
-                </div>
-
-                <div class="logo-box">
-                    <img src="colt.png" alt="Colt">
-                </div>
-
-                <div class="logo-box">
-                    <img src="Fresenius_logo.svg_.png" alt="Fresenius">
-                </div>
-
-                <div class="logo-box">
-                    <img src="man.png" alt="Mavenir">
-                </div>
-
-                <div class="logo-box">
-                    <img src="pwc.jpg" alt="PwC">
-                </div>
-
-                <div class="logo-box">
-                    <img src="situs.png" alt="SitusAMC">
-                </div>
-
-                <div class="logo-box">
-                    <img src="avis.png" alt="AVIS">
-                </div>
-
-                <div class="logo-box">
-                    <img src="silicone.jpeg" alt="Silicon City">
-                </div>
-
-                <div class="logo-box">
-                    <img src="trade-wings-.png" alt="Trade-wings">
-                </div>
+                <div class="logo-box"><img src="Axa.png" alt="AXA"></div>
+                <div class="logo-box"><img src="cadence.jpg" alt="Cadence"></div>
+                <div class="logo-box"><img src="colt.png" alt="Colt"></div>
+                <div class="logo-box"><img src="Fresenius_logo.svg_.png" alt="Fresenius"></div>
+                <div class="logo-box"><img src="man.png" alt="Mavenir"></div>
+                <div class="logo-box"><img src="pwc.jpg" alt="PwC"></div>
+                <div class="logo-box"><img src="situs.png" alt="SitusAMC"></div>
+                <div class="logo-box"><img src="avis.png" alt="AVIS"></div>
+                <div class="logo-box"><img src="silicone.jpeg" alt="Silicon City"></div>
+                <div class="logo-box"><img src="trade-wings-.png" alt="Trade-wings"></div>
 
             </div>
+
         </div>
+
     </section>
 
 
     <!-- FOOTER -->
     <footer>
+
         <div class="container">
 
             <div class="footer-content">
 
                 <div class="footer-section">
+
                     <h4>Contact Info</h4>
 
-                    <p>
-                        <i class="fas fa-phone-alt"></i>
-                        +91 97424 27037
-                    </p>
-
-                    <p>
-                        <i class="fas fa-phone-alt"></i>
-                        +91 78292 55237
-                    </p>
+                    <p><i class="fas fa-phone-alt"></i> +91 97424 27037</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 78292 55237</p>
 
                     <p>
                         <i class="fas fa-envelope"></i>
@@ -195,10 +272,12 @@
                         Attur Layout, Beside Axis Bank Yelahanka,
                         Bengaluru - 560064.
                     </p>
+
                 </div>
 
 
                 <div class="footer-section">
+
                     <h4>Quick Links</h4>
 
                     <ul>
@@ -207,10 +286,12 @@
                         <li><a href="services.html">Services</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
+
                 </div>
 
 
                 <div class="footer-section">
+
                     <h4>Follow Us</h4>
 
                     <div class="social-links">
@@ -219,15 +300,18 @@
                         <a href="#"><i class="fab fa-tiktok"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                     </div>
+
                 </div>
 
             </div>
+
 
             <div class="footer-bottom">
                 <p>&copy; 2027 Sri Ramanjaneya Travels. All Rights Reserved.</p>
             </div>
 
         </div>
+
     </footer>
 
 
@@ -238,18 +322,20 @@
             <i class="fas fa-chevron-right"></i>
         </a>
 
-        <a
-            href="https://wa.me/919742427037"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="toolbar-btn toolbar-whatsapp">
+        <a href="https://wa.me/919742427037"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="toolbar-btn toolbar-whatsapp">
+
             <i class="fab fa-whatsapp"></i>
+
         </a>
 
-        <a
-            href="tel:+919742427037"
-            class="toolbar-btn toolbar-call">
+        <a href="tel:+919742427037"
+           class="toolbar-btn toolbar-call">
+
             <i class="fas fa-phone-alt"></i>
+
         </a>
 
     </div>
@@ -261,7 +347,6 @@
     </div>
 
 
-    <!-- EXISTING JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
